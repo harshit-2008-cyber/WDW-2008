@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShoeX | Smart Shoe Price Comparator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #080d1b;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* SNOWFALL */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    z-index: 10;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0);
+    }
+    100% {
+        transform: translateY(110vh) translateX(80px);
+    }
+}
+
+/* NAVBAR */
+
+nav {
+    background: rgba(15, 23, 42, 0.95);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #273653;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    color: #38bdf8;
+}
+
+.logo span {
+    color: #fb7185;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* FESTIVAL BANNER */
+
+.festival {
+    text-align: center;
+    padding: 12px;
+    background: linear-gradient(90deg,#b91c1c,#7c3aed,#047857);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background:
+    radial-gradient(circle at top right,#312e81,transparent 45%),
+    radial-gradient(circle at bottom left,#164e63,transparent 45%);
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #b8c5d9;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#06b6d4,#6366f1);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 25px #06b6d4;
+}
+
+/* SNOWMAN */
+
+.snowman {
+    position: fixed;
+    bottom: 15px;
+    right: 20px;
+    font-size: 65px;
+    z-index: 15;
+    animation: bounce 3s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+/* SEARCH SECTION */
+
+.search-section {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #111c32;
+    border: 1px solid #293b5b;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.search-section h2 {
+    margin-bottom: 20px;
+    color: #67e8f9;
+}
+
+.search-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.search-box input,
+.search-box select {
+    padding: 14px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    outline: none;
+    min-width: 180px;
+}
+
+/* SECTION HEADING */
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin: 55px 0 30px;
+}
+
+.section-title span {
+    color: #38bdf8;
+}
+
+/* PRODUCTS */
+
+.products {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: #121e33;
+    border: 1px solid #293b5b;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 30px #0e749044;
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #e2e8f0;
+    padding: 10px;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    color: #67e8f9;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #cbd5e1;
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.price {
+    color: #4ade80;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.buy {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    background: linear-gradient(90deg,#0891b2,#4f46e5);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* COMPARISON */
+
+.comparison {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+    background: #111c32;
+}
+
+th {
+    background: #1e3a5f;
+    color: #67e8f9;
+    padding: 17px 12px;
+}
+
+td {
+    padding: 17px 12px;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+    color: #e2e8f0;
+}
+
+.our-store {
+    background: #123c35;
+    border-left: 4px solid #4ade80;
+}
+
+.best {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.competitor {
+    background: #211d34;
+}
+
+.buy-btn {
+    background: #16a34a;
+    padding: 9px 14px;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* BENEFITS */
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 30px auto 70px;
+    padding: 0 20px;
+}
+
+.benefit {
+    text-align: center;
+    background: #17243b;
+    border: 1px solid #334155;
+    padding: 30px 15px;
+    border-radius: 14px;
+}
+
+.benefit .emoji {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.benefit h3 {
+    color: #67e8f9;
+    margin-bottom: 10px;
+}
+
+.benefit p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* OFFER */
+
+.offer {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(110deg,#7f1d1d,#4c1d95,#064e3b);
+}
+
+.offer h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.offer p {
+    color: #f1f5f9;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #050914;
+    color: #94a3b8;
+    line-height: 2;
+}
+
+footer span {
+    color: #38bdf8;
+}
+
+@media(max-width:700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .search-section {
+        margin: 20px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CSS SNOWFLAKES -->
+<div class="snow" style="left:5%;animation-duration:7s;">❄</div>
+<div class="snow" style="left:15%;animation-duration:10s;">❅</div>
+<div class="snow" style="left:25%;animation-duration:8s;">❄</div>
+<div class="snow" style="left:35%;animation-duration:12s;">❅</div>
+<div class="snow" style="left:45%;animation-duration:9s;">❄</div>
+<div class="snow" style="left:55%;animation-duration:11s;">❅</div>
+<div class="snow" style="left:65%;animation-duration:7s;">❄</div>
+<div class="snow" style="left:75%;animation-duration:13s;">❅</div>
+<div class="snow" style="left:85%;animation-duration:9s;">❄</div>
+<div class="snow" style="left:95%;animation-duration:11s;">❅</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">👟 Shoe<span>X</span></div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#products">Shoes</a>
+        <a href="#comparison">Compare Prices</a>
+        <a href="#offers">Offers</a>
+    </div>
+</nav>
+
+<div class="festival">
+    🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 2027 🎅
+    ✨ Special Shopping Season ✨
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <h1>Find Your Perfect <span>Shoes</span></h1>
+
+    <p>
+        Compare shoe prices across different shopping platforms.
+        <br>
+        Shop smarter, save more and get the best deals!
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#products" class="btn">Explore Shoes</a>
+        <a href="#comparison" class="btn">Compare Prices</a>
+    </div>
+
+    <div style="font-size:45px;margin-top:30px;">
+        🎄 🎁 ❄️ 🎅 🛍️
+    </div>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="search-section">
+
+    <h2>🔍 Find Your Favourite Shoes</h2>
+
+    <div class="search-box">
+
+        <input type="text"
+        placeholder="Enter Brand (Nike, Adidas...)">
+
+        <input type="text"
+        placeholder="Model Name / Number">
+
+        <select>
+            <option>Select Colour</option>
+            <option>Black</option>
+            <option>White</option>
+            <option>Red</option>
+            <option>Blue</option>
+        </select>
+
+        <select>
+            <option>Select Size</option>
+            <option>UK 6</option>
+            <option>UK 7</option>
+            <option>UK 8</option>
+            <option>UK 9</option>
+            <option>UK 10</option>
+        </select>
+
+        <a href="#comparison" class="btn">Compare Now</a>
+
+    </div>
+
+    <p style="color:#94a3b8;margin-top:15px;font-size:12px;">
+        Demo interface: search and comparison fields are illustrative.
+    </p>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<h2 class="section-title" id="products">
+    Trending <span>Shoes</span>
+</h2>
+
+<div class="products">
+
+    <div class="product">
+
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+        alt="Red Nike style running shoe">
+
+        <div class="product-info">
+
+            <h3>Nike Air Max</h3>
+
+            <p>Brand: Nike</p>
+            <p>Model: Air Max 270</p>
+            <p>Colour: Red / White</p>
+            <p>Size: UK 8</p>
+
+            <div class="price">₹8,999</div>
+
+            <a href="#comparison" class="buy">
+                Compare Prices
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="product">
+
+        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600"
+        alt="Sports sneaker">
+
+        <div class="product-info">
+
+            <h3>Adidas Ultraboost</h3>
+
+            <p>Brand: Adidas</p>
+            <p>Model: Ultraboost</p>
+            <p>Colour: Black / White</p>
+            <p>Size: UK 8</p>
+
+            <div class="price">₹9,499</div>
+
+            <a href="#comparison" class="buy">
+                Compare Prices
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="product">
+
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"
+        alt="White sports sneaker">
+
+        <div class="product-info">
+
+            <h3>Puma RS-X</h3>
+
+            <p>Brand: Puma</p>
+            <p>Model: RS-X</p>
+            <p>Colour: White</p>
+            <p>Size: UK 8</p>
+
+            <div class="price">₹6,499</div>
+
+            <a href="#comparison" class="buy">
+                Compare Prices
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PRICE COMPARISON -->
+
+<section class="comparison" id="comparison">
+
+    <h2 class="section-title">
+        Price <span>Comparison</span>
+    </h2>
+
+    <p style="text-align:center;color:#94a3b8;margin-bottom:25px;">
+        Example comparison for Nike Air Max 270,
+        Red / White, UK Size 8.
+    </p>
+
+    <div class="table-wrapper">
+
+    <table>
+
+        <tr>
+            <th>Store Name</th>
+            <th>Exact Model & Colour</th>
+            <th>Available Size</th>
+            <th>Final Price</th>
+            <th>Delivery Speed</th>
+            <th>Direct Buy Link</th>
+        </tr>
+
+        <!-- YOUR STORE FIRST -->
+
+        <tr class="our-store">
+
+            <td>
+                <strong>⭐ ShoeX</strong>
+                <br>
+                <small>OUR STORE</small>
+            </td>
+
+            <td>Nike Air Max 270<br>Red / White</td>
+
+            <td>UK 8</td>
+
+            <td class="best">
+                ₹8,499
+                <br>
+                <small>Lowest price*</small>
+            </td>
+
+            <td>2-3 Days</td>
+
+            <td>
+                <a href="[Insert Your Website URL]"
+                class="buy-btn">
+                    Buy Now
+                </a>
+            </td>
+
+        </tr>
+
+        <tr class="competitor">
+
+            <td>Amazon</td>
+
+            <td>Nike Air Max 270<br>Red / White</td>
+
+            <td>UK 8</td>
+
+            <td>₹8,999</td>
+
+            <td>3-5 Days</td>
+
+            <td>
+                <a href="https://www.amazon.in/"
+                class="buy-btn">
+                    Visit Store
+                </a>
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Flipkart</td>
+
+            <td>Nike Air Max 270<br>Red / White</td>
+
+            <td>UK 8</td>
+
+            <td>₹9,199</td>
+
+            <td>4-6 Days</td>
+
+            <td>
+                <a href="https://www.flipkart.com/"
+                class="buy-btn">
+                    Visit Store
+                </a>
+            </td>
+
+        </tr>
+
+        <tr class="competitor">
+
+            <td>Myntra</td>
+
+            <td>Nike Air Max 270<br>Red / White</td>
+
+            <td>UK 8</td>
+
+            <td>₹9,499</td>
+
+            <td>3-5 Days</td>
+
+            <td>
+                <a href="https://www.myntra.com/"
+                class="buy-btn">
+                    Visit Store
+                </a>
+            </td>
+
+        </tr>
+
+    </table>
+
+    </div>
+
+    <p style="color:#94a3b8;font-size:12px;margin-top:15px;">
+        *Illustrative sample prices, delivery estimates and availability.
+        Verify actual listings, seller, shipping and taxes before purchasing.
+    </p>
+
+</section>
+
+<!-- WHY SHOEX -->
+
+<h2 class="section-title">
+    Why Shop With <span>ShoeX?</span>
+</h2>
+
+<section class="benefits">
+
+    <div class="benefit">
+
+        <div class="emoji">💰</div>
+
+        <h3>Lowest Price</h3>
+
+        <p>
+            Compare prices and find attractive
+            deals on your favourite shoes.
+        </p>
+
+    </div>
+
+    <div class="benefit">
+
+        <div class="emoji">🛡️</div>
+
+        <h3>Authenticity</h3>
+
+        <p>
+            Shop with confidence through
+            verified and trusted sellers.
+        </p>
+
+    </div>
+
+    <div class="benefit">
+
+        <div class="emoji">🚚</div>
+
+        <h3>Fast Delivery</h3>
+
+        <p>
+            Find convenient delivery options
+            and get your shoes quickly.
+        </p>
+
+    </div>
+
+    <div class="benefit">
+
+        <div class="emoji">🔄</div>
+
+        <h3>Easy Exchange</h3>
+
+        <p>
+            Enjoy hassle-free size exchange
+            where supported by the seller.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- NEW YEAR OFFER -->
+
+<section class="offer" id="offers">
+
+    <h2>🎄 New Year Mega Shopping Sale 🎄</h2>
+
+    <p>
+        Celebrate 2027 with amazing shoe deals!
+        <br>
+        Use Promo Code:
+        <strong>NEWYEAR2027</strong>
+        <br>
+        Get special discounts on selected products.
+    </p>
+
+    <a href="[Insert Your Website URL]" class="btn">
+        Shop Now
+    </a>
+
+    <div style="font-size:40px;margin-top:20px;">
+        🎁 🎆 🎅 ❄️ 🎄
+    </div>
+
+</section>
+
+<!-- SNOWMAN -->
+
+<div class="snowman" title="Happy New Year!">
+    ⛄
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div style="font-size:30px;">🎄 👟 ShoeX 🎄</div>
+
+    <p>
+        Your Smart Shoe Shopping Destination
+    </p>
+
+    <p>
+        © 2027 ShoeX. All Rights Reserved.
+    </p>
+
+    <p>
+        Made for Smart Shoppers ❤️
+    </p>
+
+    <span>Happy New Year 2027! 🎆</span>
+
+</footer>
+
+</body>
+</html>
+
+
+
+
